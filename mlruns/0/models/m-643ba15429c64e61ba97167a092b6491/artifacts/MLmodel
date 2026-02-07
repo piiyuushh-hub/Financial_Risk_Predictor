@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/Piyush/OneDrive/Desktop/Financial_Risk_Predictor/mlruns/0/models/m-643ba15429c64e61ba97167a092b6491/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.9.0
+model_id: m-643ba15429c64e61ba97167a092b6491
+model_size_bytes: 11211106
+model_uuid: m-643ba15429c64e61ba97167a092b6491
+prompts: null
+run_id: 79aa0bac92c345a7ab3e33f49217011a
+utc_time_created: '2026-02-07 02:21:08.500996'

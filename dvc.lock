@@ -1,0 +1,67 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/finance.csv
+      hash: md5
+      md5: d440db99d5058abbb92c27f947f846d1
+      size: 2142225
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 56dc64018f0bdaacf4a8688214015608
+      size: 216
+    outs:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 0d22a6b521abc4a41836f802284d13ba
+      size: 2149846
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 0d22a6b521abc4a41836f802284d13ba
+      size: 2149846
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: e3b61cc6e2047af22b77478f461c728d
+      size: 201
+    outs:
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: aa702f5e1fbc7351030dbf4b79f84bb6
+      size: 848057
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: aa702f5e1fbc7351030dbf4b79f84bb6
+      size: 848057
+    - path: src/model_building.py
+      hash: md5
+      md5: 9e94a937a17b450721c4cacc1603dd6d
+      size: 2553
+    outs:
+    - path: models/
+      hash: md5
+      md5: a2d819b4166306efb8c2e4b0e652e49a.dir
+      size: 11214522
+      nfiles: 1
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: aa702f5e1fbc7351030dbf4b79f84bb6
+      size: 848057
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: a8484c1bc8d55b1d5e54f42f044b5076
+      size: 1736
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 84f33a8c3df5d1294e63277cdd104980
+      size: 40
