@@ -43,12 +43,10 @@ stages:
       hash: md5
       md5: 9e94a937a17b450721c4cacc1603dd6d
       size: 2553
-    outs:
-    - path: models/
-      hash: md5
-      md5: a2d819b4166306efb8c2e4b0e652e49a.dir
-      size: 11214522
-      nfiles: 1
+    params:
+      params.yaml:
+        model.n_estimators: 50
+        model.test_size: 0.2
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
