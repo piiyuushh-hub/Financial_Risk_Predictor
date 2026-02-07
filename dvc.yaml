@@ -21,8 +21,9 @@ stages:
     deps:
       - src/model_building.py
       - data/processed/clean.csv
-    outs:
-      - models/
+    params:
+      - model.n_estimators
+      - model.test_size
 
   model_evaluation:
     cmd: python src/model_evaluation.py
@@ -31,3 +32,4 @@ stages:
       - data/processed/clean.csv
     outs:
       - reports/metrics.json
+
